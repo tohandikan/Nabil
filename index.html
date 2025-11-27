@@ -1,0 +1,3225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkFlow Gaming - Premium Gaming Gear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Professional Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 15, 35, 0.3);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #00cccc, #cc00cc);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        
+        ::-webkit-scrollbar-corner {
+            background: rgba(15, 15, 35, 0.3);
+        }
+        
+        /* Firefox Scrollbar */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #00ffff rgba(15, 15, 35, 0.3);
+        }
+        
+        /* Aurora Background Animation */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+        }
+        
+        .aurora-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse 800px 600px at 50% 0%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 600px 400px at 80% 20%, rgba(255, 0, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 700px 500px at 20% 80%, rgba(0, 255, 127, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 900px 700px at 90% 90%, rgba(255, 127, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 500px 300px at 10% 10%, rgba(127, 0, 255, 0.1) 0%, transparent 50%);
+            animation: aurora-move 20s ease-in-out infinite;
+        }
+        
+        .aurora-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse 600px 400px at 30% 30%, rgba(255, 255, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 800px 600px at 70% 70%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 500px 350px at 90% 10%, rgba(255, 0, 127, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 700px 500px at 10% 90%, rgba(127, 255, 0, 0.09) 0%, transparent 50%);
+            animation: aurora-move-reverse 25s ease-in-out infinite;
+        }
+        
+        @keyframes aurora-move {
+            0%, 100% {
+                transform: translateX(-10%) translateY(-10%) rotate(0deg);
+                opacity: 0.8;
+            }
+            25% {
+                transform: translateX(10%) translateY(5%) rotate(1deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateX(-5%) translateY(10%) rotate(-0.5deg);
+                opacity: 0.9;
+            }
+            75% {
+                transform: translateX(15%) translateY(-5%) rotate(0.8deg);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes aurora-move-reverse {
+            0%, 100% {
+                transform: translateX(5%) translateY(5%) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateX(-15%) translateY(-10%) rotate(-1deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateX(10%) translateY(-15%) rotate(0.7deg);
+                opacity: 1;
+            }
+            75% {
+                transform: translateX(-8%) translateY(8%) rotate(-0.3deg);
+                opacity: 0.8;
+            }
+        }
+        
+        /* Floating particles */
+        .aurora-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(0, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float-particle 15s linear infinite;
+        }
+        
+        .particle:nth-child(2n) {
+            background: rgba(255, 0, 255, 0.5);
+            animation-duration: 18s;
+        }
+        
+        .particle:nth-child(3n) {
+            background: rgba(0, 255, 127, 0.4);
+            animation-duration: 22s;
+        }
+        
+        .particle:nth-child(4n) {
+            background: rgba(255, 127, 0, 0.5);
+            animation-duration: 20s;
+        }
+        
+        .particle:nth-child(5n) {
+            background: rgba(127, 0, 255, 0.6);
+            animation-duration: 16s;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0px) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(10px) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) translateX(-10px) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(0px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Enhanced glow effects */
+        .aurora-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: aurora-pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes aurora-pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 0.6;
+            }
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        .font-orbitron { font-family: 'Orbitron', monospace; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .darkflow-gradient {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(139, 69, 19, 0.3), 0 0 40px rgba(139, 69, 19, 0.2);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.8); }
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .cart-item {
+            animation: slideInDown 0.3s ease-out;
+        }
+        
+        @keyframes slideInDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: scaleIn 0.3s ease;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #00ffff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-animation {
+            animation: successPulse 0.6s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { 
+                transform: translateY(100px); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes fadeOut {
+            from { 
+                opacity: 1; 
+            }
+            to { 
+                opacity: 0; 
+            }
+        }
+
+        .article-content {
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.15);
+        }
+
+        .group:hover .group-hover\:translate-x-1 {
+            transform: translateX(0.25rem);
+        }
+    </style>
+</head>
+<body class="font-inter text-white min-h-screen">
+    <!-- Aurora Background -->
+    <div class="aurora-bg"></div>
+    <div class="aurora-glow"></div>
+    <div class="aurora-particles" id="aurora-particles"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-black/20 backdrop-blur-lg z-50 border-b border-cyan-500/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-gamepad text-3xl text-cyan-400"></i>
+                    <span class="text-2xl font-orbitron font-bold neon-text">DarkFlow Gaming</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link active" onclick="showPage('home')">Home</a>
+                    <a href="#" class="nav-link" onclick="showPage('products')">Products</a>
+                    <a href="#" class="nav-link" onclick="showPage('about')">About</a>
+                    <a href="#" class="nav-link" onclick="showPage('contact')">Contact</a>
+                    <button onclick="toggleCart()" class="relative bg-gradient-to-r from-cyan-500 to-purple-500 px-4 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                
+                <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-4">
+                <a href="#" class="block nav-link" onclick="showPage('home')">Home</a>
+                <a href="#" class="block nav-link" onclick="showPage('products')">Products</a>
+                <a href="#" class="block nav-link" onclick="showPage('about')">About</a>
+                <a href="#" class="block nav-link" onclick="showPage('contact')">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+            <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/20 to-purple-900/20"></div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="slide-in-left">
+                        <h1 class="text-5xl md:text-7xl font-orbitron font-bold mb-6">
+                            <span class="neon-text">DARKFLOW</span><br>
+                            <span class="neon-text">GAMING GEAR</span>
+                        </h1>
+                        <p class="text-xl mb-8 text-gray-300 fade-in-up">
+                            Rasakan pengalaman gaming terbaik dengan gear premium yang dirancang khusus untuk para gamer profesional.
+                        </p>
+                        <div class="space-x-4 fade-in-up">
+                            <button onclick="showPage('products')" class="bg-gradient-to-r from-cyan-500 to-purple-500 px-8 py-4 rounded-lg font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all pulse-glow">
+                                Jelajahi Produk
+                            </button>
+                            <button class="border-2 border-cyan-500 px-8 py-4 rounded-lg font-semibold hover:bg-cyan-500/20 transition-all">
+                                Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="slide-in-right">
+                        <div class="relative overflow-hidden rounded-3xl shadow-2xl">
+                            <!-- Enhanced Image Slider -->
+                            <div class="slider-container relative h-96 md:h-[550px] group">
+                                <div class="slider-track flex transition-all duration-700 ease-in-out h-full" id="slider-track">
+                                    <div class="slider-slide min-w-full h-full relative">
+                                        <img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                             alt="Gaming Setup 1" 
+                                             class="w-full h-full object-cover transform transition-transform duration-700 hover:scale-105"
+                                             onerror="this.src=''; this.alt='Gaming setup image failed to load'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-purple-500/10"></div>
+                                    </div>
+                                    
+                                    <div class="slider-slide min-w-full h-full relative">
+                                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                             alt="Gaming Setup 2" 
+                                             class="w-full h-full object-cover transform transition-transform duration-700 hover:scale-105"
+                                             onerror="this.src=''; this.alt='Gaming setup image failed to load'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-pink-500/10"></div>
+                                    </div>
+                                    
+                                    <div class="slider-slide min-w-full h-full relative">
+                                        <img src="https://images.unsplash.com/photo-1616763355548-1b606f439f86?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                             alt="Gaming Setup 3" 
+                                             class="w-full h-full object-cover transform transition-transform duration-700 hover:scale-105"
+                                             onerror="this.src=''; this.alt='Gaming setup image failed to load'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 via-transparent to-teal-500/10"></div>
+                                    </div>
+                                    
+                                    <div class="slider-slide min-w-full h-full relative">
+                                        <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                             alt="Gaming Setup 4" 
+                                             class="w-full h-full object-cover transform transition-transform duration-700 hover:scale-105"
+                                             onerror="this.src=''; this.alt='Gaming setup image failed to load'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-indigo-500/10"></div>
+                                    </div>
+                                    
+                                    <div class="slider-slide min-w-full h-full relative">
+                                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                             alt="Gaming Setup 5" 
+                                             class="w-full h-full object-cover transform transition-transform duration-700 hover:scale-105"
+                                             onerror="this.src=''; this.alt='Gaming setup image failed to load'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-red-500/10"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Enhanced Navigation Arrows -->
+                                <button onclick="previousSlide()" class="absolute left-6 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/60 text-white p-4 rounded-full transition-all duration-300 backdrop-blur-md border border-white/20 opacity-0 group-hover:opacity-100 hover:scale-110 hover:shadow-lg hover:shadow-cyan-500/25">
+                                    <i class="fas fa-chevron-left text-lg"></i>
+                                </button>
+                                <button onclick="nextSlide()" class="absolute right-6 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/60 text-white p-4 rounded-full transition-all duration-300 backdrop-blur-md border border-white/20 opacity-0 group-hover:opacity-100 hover:scale-110 hover:shadow-lg hover:shadow-cyan-500/25">
+                                    <i class="fas fa-chevron-right text-lg"></i>
+                                </button>
+                                
+                                <!-- Enhanced Progress Bar -->
+                                <div class="absolute bottom-0 left-0 w-full h-1 bg-black/20">
+                                    <div class="slider-progress h-full bg-gradient-to-r from-cyan-400 to-purple-400 transition-all duration-700" id="slider-progress"></div>
+                                </div>
+                                
+                                <!-- Enhanced Dots Indicator -->
+                                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3">
+                                    <button onclick="goToSlide(0)" class="slider-dot w-3 h-3 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300 hover:scale-125 border border-white/30"></button>
+                                    <button onclick="goToSlide(1)" class="slider-dot w-3 h-3 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300 hover:scale-125 border border-white/30"></button>
+                                    <button onclick="goToSlide(2)" class="slider-dot w-3 h-3 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300 hover:scale-125 border border-white/30"></button>
+                                    <button onclick="goToSlide(3)" class="slider-dot w-3 h-3 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300 hover:scale-125 border border-white/30"></button>
+                                    <button onclick="goToSlide(4)" class="slider-dot w-3 h-3 rounded-full bg-white/40 hover:bg-white/80 transition-all duration-300 hover:scale-125 border border-white/30"></button>
+                                </div>
+                                
+                                <!-- Slide Counter -->
+                                <div class="absolute top-6 right-6 bg-black/30 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+                                    <span class="text-white text-sm font-medium">
+                                        <span id="current-slide">1</span> / <span id="total-slides">5</span>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Glow Effect Border -->
+                            <div class="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-pink-500/20 -z-10 blur-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-20 bg-black/30">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-orbitron font-bold text-center mb-16 neon-text">Produk Unggulan</h2>
+                
+                <div class="product-grid">
+                    <div class="card-hover bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20">
+                        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Gaming Keyboard" 
+                             class="w-full h-48 object-cover rounded-lg mb-4"
+                             onerror="this.src=''; this.alt='Keyboard image failed to load'; this.style.display='none';">
+                        <h3 class="text-xl font-bold mb-2 text-cyan-400">DarkFlow Mechanical Keyboard</h3>
+                        <p class="text-gray-400 mb-4">Keyboard mekanik premium dengan RGB lighting dan switch tactile</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-cyan-400">Rp 1.299.000</span>
+                            <button onclick="addToCart('keyboard', 'DarkFlow Mechanical Keyboard', 1299000)" 
+                                    class="bg-gradient-to-r from-cyan-500 to-purple-500 px-4 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all">
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20">
+                        <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Gaming Mouse" 
+                             class="w-full h-48 object-cover rounded-lg mb-4"
+                             onerror="this.src=''; this.alt='Mouse image failed to load'; this.style.display='none';">
+                        <h3 class="text-xl font-bold mb-2 text-cyan-400">DarkFlow Gaming Mouse</h3>
+                        <p class="text-gray-400 mb-4">Mouse gaming presisi tinggi dengan sensor optik 16000 DPI</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-cyan-400">Rp 899.000</span>
+                            <button onclick="addToCart('mouse', 'DarkFlow Gaming Mouse', 899000)" 
+                                    class="bg-gradient-to-r from-cyan-500 to-purple-500 px-4 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all">
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20">
+                        <img src="https://images.unsplash.com/photo-1599669454699-248893623440?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Gaming Headset" 
+                             class="w-full h-48 object-cover rounded-lg mb-4"
+                             onerror="this.src=''; this.alt='Headset image failed to load'; this.style.display='none';">
+                        <h3 class="text-xl font-bold mb-2 text-cyan-400">DarkFlow Gaming Headset</h3>
+                        <p class="text-gray-400 mb-4">Headset gaming dengan surround sound 7.1 dan noise cancelling</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-cyan-400">Rp 1.599.000</span>
+                            <button onclick="addToCart('headset', 'DarkFlow Gaming Headset', 1599000)" 
+                                    class="bg-gradient-to-r from-cyan-500 to-purple-500 px-4 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all">
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-orbitron font-bold text-center mb-16 neon-text">Mengapa Memilih DarkFlow?</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center fade-in-up">
+                        <div class="w-20 h-20 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-trophy text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Kualitas Premium</h3>
+                        <p class="text-gray-400">Semua produk kami menggunakan material terbaik dan teknologi terdepan untuk performa maksimal.</p>
+                    </div>
+                    
+                    <div class="text-center fade-in-up">
+                        <div class="w-20 h-20 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-shipping-fast text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Pengiriman Cepat</h3>
+                        <p class="text-gray-400">Pengiriman express ke seluruh Indonesia dengan packaging aman dan terpercaya.</p>
+                    </div>
+                    
+                    <div class="text-center fade-in-up">
+                        <div class="w-20 h-20 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-headset text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Support 24/7</h3>
+                        <p class="text-gray-400">Tim customer service kami siap membantu Anda kapan saja dengan respon cepat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gaming Categories Section -->
+        <section class="py-20 bg-black/30">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-orbitron font-bold text-center mb-16 neon-text">Kategori Gaming</h2>
+                
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 card-hover text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-gamepad text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">FPS Gaming</h3>
+                        <p class="text-gray-400 text-sm mb-4">Gear khusus untuk First Person Shooter dengan response time ultra cepat</p>
+                        <button onclick="navigateToCategory('mouse')" class="text-cyan-400 hover:text-cyan-300 text-sm transition-all hover:translate-x-1 hover:scale-105 group">
+                            <span class="button-text">Lihat Produk <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i></span>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 card-hover text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-magic text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">MMORPG</h3>
+                        <p class="text-gray-400 text-sm mb-4">Setup lengkap untuk petualangan RPG dengan macro keys</p>
+                        <button onclick="navigateToCategory('keyboard')" class="text-cyan-400 hover:text-cyan-300 text-sm transition-all hover:translate-x-1 hover:scale-105 group">
+                            <span class="button-text">Lihat Produk <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i></span>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 card-hover text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Esports</h3>
+                        <p class="text-gray-400 text-sm mb-4">Peralatan profesional untuk kompetisi esports tingkat tinggi</p>
+                        <button onclick="navigateToCategory('headset')" class="text-cyan-400 hover:text-cyan-300 text-sm transition-all hover:translate-x-1 hover:scale-105 group">
+                            <span class="button-text">Lihat Produk <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i></span>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 card-hover text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-desktop text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Streaming</h3>
+                        <p class="text-gray-400 text-sm mb-4">Setup streaming profesional untuk content creator</p>
+                        <button onclick="navigateToCategory('monitor')" class="text-cyan-400 hover:text-cyan-300 text-sm transition-all hover:translate-x-1 hover:scale-105 group">
+                            <span class="button-text">Lihat Produk <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-orbitron font-bold text-center mb-16 neon-text">Apa Kata Mereka?</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">ProGamer_ID</h4>
+                                <p class="text-gray-400 text-sm">Professional Esports Player</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-300 italic">"DarkFlow Gaming gear benar-benar mengubah performa gaming saya. Response time yang luar biasa dan build quality yang premium!"</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">StreamerQueen</h4>
+                                <p class="text-gray-400 text-sm">Content Creator</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-300 italic">"Setup streaming saya jadi makin keren dengan produk DarkFlow. Audio quality headset-nya amazing untuk streaming!"</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">CasualGamer88</h4>
+                                <p class="text-gray-400 text-sm">Gaming Enthusiast</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-300 italic">"Pelayanan customer service yang luar biasa! Produk sampai dengan cepat dan packaging sangat aman. Recommended!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gaming News & Tips Section -->
+        <section class="py-20 bg-black/30">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-orbitron font-bold text-center mb-16 neon-text">Gaming News & Tips</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl overflow-hidden border border-cyan-500/20 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
+                            <i class="fas fa-keyboard text-4xl text-cyan-400"></i>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-cyan-400 bg-cyan-500/20 px-2 py-1 rounded-full">TIPS</span>
+                            <h3 class="text-lg font-bold text-white mt-3 mb-2">5 Tips Memilih Keyboard Gaming</h3>
+                            <p class="text-gray-400 text-sm mb-4">Panduan lengkap memilih keyboard gaming yang tepat untuk kebutuhan Anda...</p>
+                            <button onclick="readArticle('keyboard-tips')" class="text-cyan-400 hover:text-cyan-300 text-sm transition-all hover:translate-x-1 hover:scale-105">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl overflow-hidden border border-cyan-500/20 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+                            <i class="fas fa-trophy text-4xl text-purple-400"></i>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-purple-400 bg-purple-500/20 px-2 py-1 rounded-full">ESPORTS</span>
+                            <h3 class="text-lg font-bold text-white mt-3 mb-2">Tournament Gaming Terbesar 2024</h3>
+                            <p class="text-gray-400 text-sm mb-4">Daftar tournament gaming terbesar yang akan berlangsung tahun ini...</p>
+                            <button onclick="readArticle('tournament-2024')" class="text-cyan-400 hover:text-cyan-300 text-sm transition-all hover:translate-x-1 hover:scale-105">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl overflow-hidden border border-cyan-500/20 card-hover">
+                        <div class="h-48 bg-gradient-to-r from-green-500/20 to-teal-500/20 flex items-center justify-center">
+                            <i class="fas fa-cogs text-4xl text-green-400"></i>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-green-400 bg-green-500/20 px-2 py-1 rounded-full">GUIDE</span>
+                            <h3 class="text-lg font-bold text-white mt-3 mb-2">Setup Gaming Room Optimal</h3>
+                            <p class="text-gray-400 text-sm mb-4">Cara mengatur ruang gaming yang nyaman dan produktif untuk performa terbaik...</p>
+                            <button onclick="readArticle('gaming-room-setup')" class="text-cyan-400 hover:text-cyan-300 text-sm transition-all hover:translate-x-1 hover:scale-105">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-3xl p-12 text-center border border-cyan-500/20">
+                    <h2 class="text-3xl font-orbitron font-bold mb-4 neon-text">Stay Updated!</h2>
+                    <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
+                        Dapatkan info terbaru tentang produk gaming, promo eksklusif, dan tips gaming langsung ke email Anda!
+                    </p>
+                    
+                    <form onsubmit="subscribeNewsletter(event)" class="max-w-md mx-auto flex gap-4">
+                        <input type="email" name="email" required 
+                               placeholder="Masukkan email Anda..." 
+                               class="flex-1 bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none">
+                        <button type="submit" class="bg-gradient-to-r from-cyan-500 to-purple-500 px-6 py-3 rounded-lg font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                    
+                    <p class="text-gray-400 text-sm mt-4">
+                        <i class="fas fa-shield-alt mr-1"></i>
+                        Kami menghargai privasi Anda. Tidak ada spam!
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page pt-24">
+        <div class="container mx-auto px-6 py-12">
+            <h1 class="text-4xl font-orbitron font-bold text-center mb-12 neon-text">Semua Produk</h1>
+            
+            <!-- Special Deals Banner -->
+            <div class="bg-gradient-to-r from-red-500/20 to-orange-500/20 rounded-2xl p-8 mb-12 border border-red-500/30">
+                <div class="text-center">
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fas fa-fire text-3xl text-red-400 mr-3"></i>
+                        <h2 class="text-2xl font-orbitron font-bold text-red-400">FLASH SALE!</h2>
+                        <i class="fas fa-fire text-3xl text-red-400 ml-3"></i>
+                    </div>
+                    <p class="text-white mb-6">Diskon hingga 30% untuk produk pilihan! Buruan sebelum kehabisan!</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                        <div class="bg-black/30 rounded-xl p-4 border border-red-500/20">
+                            <div class="text-red-400 font-bold text-lg mb-2">DarkFlow Mechanical Keyboard</div>
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-gray-400 line-through">Rp 1.299.000</span>
+                                <span class="text-red-400 font-bold text-xl">Rp 909.300</span>
+                            </div>
+                            <div class="bg-red-500 text-white text-xs px-2 py-1 rounded-full inline-block mt-2">30% OFF</div>
+                        </div>
+                        
+                        <div class="bg-black/30 rounded-xl p-4 border border-red-500/20">
+                            <div class="text-red-400 font-bold text-lg mb-2">DarkFlow Gaming Mouse</div>
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-gray-400 line-through">Rp 899.000</span>
+                                <span class="text-red-400 font-bold text-xl">Rp 719.200</span>
+                            </div>
+                            <div class="bg-red-500 text-white text-xs px-2 py-1 rounded-full inline-block mt-2">20% OFF</div>
+                        </div>
+                        
+                        <div class="bg-black/30 rounded-xl p-4 border border-red-500/20">
+                            <div class="text-red-400 font-bold text-lg mb-2">DarkFlow Gaming Headset</div>
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-gray-400 line-through">Rp 1.599.000</span>
+                                <span class="text-red-400 font-bold text-xl">Rp 1.279.200</span>
+                            </div>
+                            <div class="bg-red-500 text-white text-xs px-2 py-1 rounded-full inline-block mt-2">20% OFF</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="text-yellow-400 font-bold mb-2">⏰ Berakhir dalam:</div>
+                        <div id="countdown-timer" class="text-2xl font-orbitron font-bold text-white">
+                            23:59:45
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Sort -->
+            <div class="flex flex-col md:flex-row gap-4 mb-8">
+                <div class="flex-1">
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="Cari produk gaming..." 
+                               class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 pl-12 focus:border-cyan-500 focus:outline-none"
+                               onkeyup="searchProducts()">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <select id="sort-select" onchange="sortProducts()" class="bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none">
+                        <option value="name">Urutkan: Nama A-Z</option>
+                        <option value="price-low">Harga: Rendah ke Tinggi</option>
+                        <option value="price-high">Harga: Tinggi ke Rendah</option>
+                        <option value="popular">Paling Populer</option>
+                    </select>
+                    
+                    <button onclick="toggleGridView()" id="grid-toggle" class="bg-gray-700 px-4 py-3 rounded-lg hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filter Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterProducts('all')" class="filter-btn active bg-gradient-to-r from-cyan-500 to-purple-500 px-6 py-2 rounded-lg">Semua</button>
+                <button onclick="filterProducts('keyboard')" class="filter-btn bg-gray-700 px-6 py-2 rounded-lg hover:bg-gray-600">Keyboard</button>
+                <button onclick="filterProducts('mouse')" class="filter-btn bg-gray-700 px-6 py-2 rounded-lg hover:bg-gray-600">Mouse</button>
+                <button onclick="filterProducts('headset')" class="filter-btn bg-gray-700 px-6 py-2 rounded-lg hover:bg-gray-600">Headset</button>
+                <button onclick="filterProducts('monitor')" class="filter-btn bg-gray-700 px-6 py-2 rounded-lg hover:bg-gray-600">Monitor</button>
+            </div>
+
+            <!-- Product Comparison Tool -->
+            <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 mb-12 border border-cyan-500/20">
+                <h3 class="text-2xl font-bold text-cyan-400 mb-6 text-center">
+                    <i class="fas fa-balance-scale mr-2"></i>
+                    Bandingkan Produk
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-gray-800 rounded-xl p-6 border-2 border-dashed border-gray-600 hover:border-cyan-500 transition-colors cursor-pointer" onclick="selectCompareProduct(1)">
+                            <i class="fas fa-plus text-4xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-400">Pilih Produk 1</p>
+                            <div id="compare-product-1" class="hidden">
+                                <!-- Selected product will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-exchange-alt text-2xl text-white"></i>
+                            </div>
+                            <p class="text-gray-400 text-sm">VS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-gray-800 rounded-xl p-6 border-2 border-dashed border-gray-600 hover:border-cyan-500 transition-colors cursor-pointer" onclick="selectCompareProduct(2)">
+                            <i class="fas fa-plus text-4xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-400">Pilih Produk 2</p>
+                            <div id="compare-product-2" class="hidden">
+                                <!-- Selected product will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="showComparison()" class="bg-gradient-to-r from-cyan-500 to-purple-500 px-8 py-3 rounded-lg font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all disabled:opacity-50" disabled id="compare-btn">
+                        <i class="fas fa-chart-bar mr-2"></i>
+                        Bandingkan Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Recommendations -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-orbitron font-bold text-center mb-8 text-cyan-400">
+                    <i class="fas fa-star mr-2"></i>
+                    Rekomendasi Untuk Anda
+                </h3>
+                
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-4 border border-cyan-500/20 card-hover">
+                        <div class="bg-gradient-to-r from-green-500/20 to-teal-500/20 rounded-lg p-3 mb-3">
+                            <i class="fas fa-crown text-2xl text-yellow-400"></i>
+                        </div>
+                        <h4 class="font-bold text-white mb-2">Best Seller</h4>
+                        <p class="text-gray-400 text-sm mb-3">DarkFlow Mechanical Keyboard - Paling laris bulan ini!</p>
+                        <button onclick="showRecommendation('bestseller')" class="text-cyan-400 hover:text-cyan-300 text-sm">
+                            Lihat Produk <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-4 border border-cyan-500/20 card-hover">
+                        <div class="bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-lg p-3 mb-3">
+                            <i class="fas fa-fire text-2xl text-red-400"></i>
+                        </div>
+                        <h4 class="font-bold text-white mb-2">Trending</h4>
+                        <p class="text-gray-400 text-sm mb-3">DarkFlow Gaming Mouse - Sedang viral di komunitas gaming!</p>
+                        <button onclick="showRecommendation('trending')" class="text-cyan-400 hover:text-cyan-300 text-sm">
+                            Lihat Produk <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-4 border border-cyan-500/20 card-hover">
+                        <div class="bg-gradient-to-r from-blue-500/20 to-indigo-500/20 rounded-lg p-3 mb-3">
+                            <i class="fas fa-medal text-2xl text-blue-400"></i>
+                        </div>
+                        <h4 class="font-bold text-white mb-2">Pro Choice</h4>
+                        <p class="text-gray-400 text-sm mb-3">DarkFlow Gaming Headset - Pilihan para pro player!</p>
+                        <button onclick="showRecommendation('prochoice')" class="text-cyan-400 hover:text-cyan-300 text-sm">
+                            Lihat Produk <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-4 border border-cyan-500/20 card-hover">
+                        <div class="bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-lg p-3 mb-3">
+                            <i class="fas fa-gem text-2xl text-orange-400"></i>
+                        </div>
+                        <h4 class="font-bold text-white mb-2">Premium</h4>
+                        <p class="text-gray-400 text-sm mb-3">DarkFlow Gaming Monitor - Kualitas premium untuk setup ultimate!</p>
+                        <button onclick="showRecommendation('premium')" class="text-cyan-400 hover:text-cyan-300 text-sm">
+                            Lihat Produk <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bundle Deals -->
+            <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-2xl p-8 mb-12 border border-purple-500/20">
+                <h3 class="text-2xl font-orbitron font-bold text-center mb-8 text-purple-400">
+                    <i class="fas fa-gift mr-2"></i>
+                    Paket Bundle Hemat
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-black/30 rounded-xl p-6 border border-purple-500/20">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-keyboard text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Gaming Starter Pack</h4>
+                                <p class="text-gray-400 text-sm">Keyboard + Mouse + Mousepad</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">DarkFlow Mechanical Keyboard</span>
+                                <span class="text-gray-300">Rp 1.299.000</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">DarkFlow Gaming Mouse</span>
+                                <span class="text-gray-300">Rp 899.000</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">DarkFlow Mousepad XL</span>
+                                <span class="text-gray-300">Rp 199.000</span>
+                            </div>
+                            <hr class="border-gray-600">
+                            <div class="flex justify-between font-bold">
+                                <span class="text-gray-400">Harga Normal:</span>
+                                <span class="text-gray-300 line-through">Rp 2.397.000</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg">
+                                <span class="text-purple-400">Harga Bundle:</span>
+                                <span class="text-purple-400">Rp 1.999.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-500 text-white text-center py-2 rounded-lg mb-4">
+                            <i class="fas fa-tag mr-1"></i>
+                            Hemat Rp 398.000!
+                        </div>
+                        
+                        <button onclick="addBundleToCart('starter')" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 py-3 rounded-lg font-semibold hover:from-purple-600 hover:to-pink-600 transition-all">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Beli Bundle Ini
+                        </button>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-6 border border-purple-500/20">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-headset text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Pro Gamer Complete</h4>
+                                <p class="text-gray-400 text-sm">Keyboard + Mouse + Headset + Monitor</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">DarkFlow RGB Keyboard Pro</span>
+                                <span class="text-gray-300">Rp 1.799.000</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">DarkFlow Pro Gaming Mouse</span>
+                                <span class="text-gray-300">Rp 1.399.000</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">DarkFlow Gaming Headset</span>
+                                <span class="text-gray-300">Rp 1.599.000</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">DarkFlow Gaming Monitor 27"</span>
+                                <span class="text-gray-300">Rp 3.299.000</span>
+                            </div>
+                            <hr class="border-gray-600">
+                            <div class="flex justify-between font-bold">
+                                <span class="text-gray-400">Harga Normal:</span>
+                                <span class="text-gray-300 line-through">Rp 8.096.000</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg">
+                                <span class="text-cyan-400">Harga Bundle:</span>
+                                <span class="text-cyan-400">Rp 6.999.000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-500 text-white text-center py-2 rounded-lg mb-4">
+                            <i class="fas fa-tag mr-1"></i>
+                            Hemat Rp 1.097.000!
+                        </div>
+                        
+                        <button onclick="addBundleToCart('pro')" class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 py-3 rounded-lg font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Beli Bundle Ini
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-grid" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page pt-24">
+        <div class="container mx-auto px-6 py-12">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-4xl font-orbitron font-bold text-center mb-12 neon-text">Tentang DarkFlow Gaming</h1>
+                
+                <!-- Hero Section -->
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6 text-cyan-400">Misi Kami</h2>
+                        <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                            DarkFlow Gaming didirikan dengan misi untuk menyediakan peralatan gaming terbaik bagi para gamer Indonesia. 
+                            Kami percaya bahwa setiap gamer berhak mendapatkan gear berkualitas premium untuk meningkatkan performa gaming mereka.
+                        </p>
+                        <p class="text-gray-300 mb-8 text-lg leading-relaxed">
+                            Dengan pengalaman lebih dari 5 tahun di industri gaming, kami memahami kebutuhan spesifik para gamer 
+                            dan berkomitmen untuk menyediakan produk-produk terdepan dengan harga yang kompetitif.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <div class="flex items-center space-x-2 bg-cyan-500/20 px-4 py-2 rounded-full">
+                                <i class="fas fa-award text-cyan-400"></i>
+                                <span class="text-sm">Kualitas Terjamin</span>
+                            </div>
+                            <div class="flex items-center space-x-2 bg-purple-500/20 px-4 py-2 rounded-full">
+                                <i class="fas fa-shield-alt text-purple-400"></i>
+                                <span class="text-sm">Garansi Resmi</span>
+                            </div>
+                            <div class="flex items-center space-x-2 bg-green-500/20 px-4 py-2 rounded-full">
+                                <i class="fas fa-shipping-fast text-green-400"></i>
+                                <span class="text-sm">Pengiriman Cepat</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Gaming Team" 
+                             class="rounded-2xl glow-effect"
+                             onerror="this.src=''; this.alt='Team image failed to load'; this.style.display='none';">
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="grid md:grid-cols-4 gap-8 text-center mb-20">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 card-hover">
+                        <div class="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-2">10,000+</h3>
+                        <p class="text-gray-400">Pelanggan Puas</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 card-hover">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-gamepad text-2xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-2">500+</h3>
+                        <p class="text-gray-400">Produk Gaming</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 card-hover">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-headset text-2xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-2">24/7</h3>
+                        <p class="text-gray-400">Customer Support</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 card-hover">
+                        <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-star text-2xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-cyan-400 mb-2">4.9/5</h3>
+                        <p class="text-gray-400">Rating Pelanggan</p>
+                    </div>
+                </div>
+
+                <!-- Our Story Section -->
+                <div class="mb-20">
+                    <h2 class="text-3xl font-orbitron font-bold text-center mb-12 text-cyan-400">Cerita Kami</h2>
+                    <div class="bg-gradient-to-br from-gray-900/50 to-gray-800/50 rounded-3xl p-8 md:p-12 border border-cyan-500/20">
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-6 text-white">Dari Passion Menjadi Bisnis</h3>
+                                <p class="text-gray-300 mb-6 leading-relaxed">
+                                    DarkFlow Gaming dimulai dari sebuah passion sederhana - kecintaan terhadap dunia gaming. 
+                                    Founder kami, seorang gamer hardcore, frustrasi dengan sulitnya mendapatkan gear gaming 
+                                    berkualitas dengan harga terjangkau di Indonesia.
+                                </p>
+                                <p class="text-gray-300 mb-6 leading-relaxed">
+                                    Pada tahun 2019, kami memulai dengan menjual keyboard gaming custom kepada teman-teman 
+                                    di komunitas gaming lokal. Respon yang luar biasa positif mendorong kami untuk 
+                                    memperluas jangkauan dan produk yang kami tawarkan.
+                                </p>
+                                <p class="text-gray-300 leading-relaxed">
+                                    Hari ini, DarkFlow Gaming telah menjadi salah satu retailer gaming gear terpercaya 
+                                    di Indonesia, melayani ribuan gamer dari Sabang sampai Merauke.
+                                </p>
+                            </div>
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-rocket text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-2">2019 - Awal Mula</h4>
+                                        <p class="text-gray-400 text-sm">Memulai bisnis dari garasi dengan 10 keyboard custom</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-store text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-2">2021 - Ekspansi</h4>
+                                        <p class="text-gray-400 text-sm">Membuka toko online dan warehouse pertama</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-trophy text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-2">2024 - Pencapaian</h4>
+                                        <p class="text-gray-400 text-sm">10,000+ pelanggan puas dan 500+ produk gaming</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Section -->
+                <div class="mb-20">
+                    <h2 class="text-3xl font-orbitron font-bold text-center mb-12 text-cyan-400">Tim Kami</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 text-center card-hover">
+                            <div class="w-24 h-24 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-tie text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Alex Chen</h3>
+                            <p class="text-cyan-400 mb-3">Founder & CEO</p>
+                            <p class="text-gray-400 text-sm">Pro gamer dengan 10+ tahun pengalaman di industri esports</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 text-center card-hover">
+                            <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-cogs text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Sarah Kim</h3>
+                            <p class="text-cyan-400 mb-3">Head of Product</p>
+                            <p class="text-gray-400 text-sm">Ahli teknologi gaming dengan background engineering</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 text-center card-hover">
+                            <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-heart text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Mike Johnson</h3>
+                            <p class="text-cyan-400 mb-3">Customer Success</p>
+                            <p class="text-gray-400 text-sm">Memastikan setiap pelanggan mendapat pengalaman terbaik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Values Section -->
+                <div>
+                    <h2 class="text-3xl font-orbitron font-bold text-center mb-12 text-cyan-400">Nilai-Nilai Kami</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-gradient-to-br from-gray-900/50 to-gray-800/50 rounded-2xl p-8 border border-cyan-500/20">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-gem text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Kualitas Premium</h3>
+                            </div>
+                            <p class="text-gray-300">Kami hanya menjual produk berkualitas tinggi yang telah melalui quality control ketat.</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-gray-900/50 to-gray-800/50 rounded-2xl p-8 border border-cyan-500/20">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-handshake text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Kepercayaan</h3>
+                            </div>
+                            <p class="text-gray-300">Membangun hubungan jangka panjang dengan pelanggan berdasarkan kepercayaan dan transparansi.</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-gray-900/50 to-gray-800/50 rounded-2xl p-8 border border-cyan-500/20">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-lightbulb text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Inovasi</h3>
+                            </div>
+                            <p class="text-gray-300">Selalu mengikuti perkembangan teknologi gaming terbaru untuk memberikan yang terbaik.</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-gray-900/50 to-gray-800/50 rounded-2xl p-8 border border-cyan-500/20">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-users text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Komunitas</h3>
+                            </div>
+                            <p class="text-gray-300">Mendukung dan membangun komunitas gaming Indonesia yang solid dan positif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page pt-24">
+        <div class="container mx-auto px-6 py-12">
+            <h1 class="text-4xl font-orbitron font-bold text-center mb-12 neon-text">Hubungi Kami</h1>
+            
+            <!-- Hero Contact Section -->
+            <div class="text-center mb-16">
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Punya pertanyaan tentang produk gaming kami? Tim customer service DarkFlow Gaming siap membantu Anda 24/7. 
+                    Hubungi kami melalui berbagai channel yang tersedia!
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-12 max-w-7xl mx-auto mb-16">
+                <!-- Contact Information -->
+                <div class="lg:col-span-1">
+                    <h2 class="text-2xl font-bold mb-8 text-cyan-400">Informasi Kontak</h2>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start space-x-4 p-4 bg-gradient-to-r from-gray-900/50 to-gray-800/50 rounded-xl border border-cyan-500/20">
+                            <div class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white mb-1">Alamat Toko</h3>
+                                <p class="text-gray-400 text-sm">Jl. Gaming Street No. 123</p>
+                                <p class="text-gray-400 text-sm">Jakarta Selatan 12345</p>
+                                <p class="text-gray-400 text-sm">Indonesia</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 p-4 bg-gradient-to-r from-gray-900/50 to-gray-800/50 rounded-xl border border-cyan-500/20">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white mb-1">WhatsApp</h3>
+                                <p class="text-gray-400 text-sm">+62 812-3456-7890</p>
+                                <p class="text-gray-400 text-sm">Respon cepat 24/7</p>
+                                <button onclick="window.open('https://wa.me/6281234567890', '_blank')" class="text-green-400 hover:text-green-300 text-sm mt-1">
+                                    <i class="fas fa-external-link-alt mr-1"></i>Chat Sekarang
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 p-4 bg-gradient-to-r from-gray-900/50 to-gray-800/50 rounded-xl border border-cyan-500/20">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white mb-1">Telepon</h3>
+                                <p class="text-gray-400 text-sm">+62 21-1234-5678</p>
+                                <p class="text-gray-400 text-sm">Senin - Minggu: 09:00 - 21:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 p-4 bg-gradient-to-r from-gray-900/50 to-gray-800/50 rounded-xl border border-cyan-500/20">
+                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white mb-1">Email</h3>
+                                <p class="text-gray-400 text-sm">info@darkflowgaming.com</p>
+                                <p class="text-gray-400 text-sm">support@darkflowgaming.com</p>
+                                <p class="text-gray-400 text-sm">Respon dalam 2-4 jam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold mb-4 text-cyan-400">Ikuti Kami</h3>
+                        <div class="flex space-x-4">
+                            <button onclick="window.open('https://instagram.com/darkflowgaming', '_blank')" class="w-12 h-12 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                <i class="fab fa-instagram"></i>
+                            </button>
+                            <button onclick="window.open('https://youtube.com/darkflowgaming', '_blank')" class="w-12 h-12 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                <i class="fab fa-youtube"></i>
+                            </button>
+                            <button onclick="window.open('https://tiktok.com/@darkflowgaming', '_blank')" class="w-12 h-12 bg-gradient-to-r from-gray-800 to-gray-900 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                <i class="fab fa-tiktok"></i>
+                            </button>
+                            <button onclick="window.open('https://discord.gg/darkflowgaming', '_blank')" class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                <i class="fab fa-discord"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Operating Hours -->
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20">
+                        <h3 class="text-xl font-bold mb-4 text-cyan-400">Jam Operasional</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Senin - Jumat</span>
+                                <span class="text-white">09:00 - 21:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Sabtu</span>
+                                <span class="text-white">09:00 - 22:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Minggu</span>
+                                <span class="text-white">10:00 - 20:00</span>
+                            </div>
+                            <div class="flex justify-between border-t border-gray-600 pt-2 mt-3">
+                                <span class="text-gray-400">WhatsApp Support</span>
+                                <span class="text-green-400">24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20">
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">Kirim Pesan</h2>
+                        
+                        <form onsubmit="sendMessage(event)" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Nama Lengkap *</label>
+                                    <input type="text" name="nama" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email *</label>
+                                    <input type="email" name="email" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none transition-colors">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Nomor WhatsApp</label>
+                                    <input type="tel" name="whatsapp" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none transition-colors" placeholder="08123456789">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Kategori Pertanyaan</label>
+                                    <select name="kategori" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none transition-colors">
+                                        <option value="">Pilih Kategori</option>
+                                        <option value="produk">Pertanyaan Produk</option>
+                                        <option value="pemesanan">Pemesanan</option>
+                                        <option value="pengiriman">Pengiriman</option>
+                                        <option value="garansi">Garansi & Service</option>
+                                        <option value="kerjasama">Kerjasama Bisnis</option>
+                                        <option value="lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Subjek *</label>
+                                <input type="text" name="subjek" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none transition-colors" placeholder="Ringkasan pertanyaan Anda">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Pesan *</label>
+                                <textarea name="pesan" rows="5" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none transition-colors" placeholder="Jelaskan pertanyaan atau kebutuhan Anda secara detail..."></textarea>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <input type="checkbox" id="newsletter" name="newsletter" class="mt-1 w-4 h-4 text-cyan-500 bg-gray-800 border-gray-600 rounded focus:ring-cyan-500">
+                                <label for="newsletter" class="text-sm text-gray-400">
+                                    Saya ingin menerima newsletter dan update produk terbaru dari DarkFlow Gaming
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-purple-500 py-4 rounded-lg font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all transform hover:scale-105">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="max-w-4xl mx-auto mb-16">
+                <h2 class="text-3xl font-orbitron font-bold text-center mb-12 text-cyan-400">Pertanyaan yang Sering Diajukan</h2>
+                
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-cyan-500/20 overflow-hidden">
+                        <button onclick="toggleFAQ(0)" class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors">
+                            <h3 class="font-semibold text-white">Apakah semua produk bergaransi resmi?</h3>
+                            <i class="fas fa-chevron-down text-cyan-400 transform transition-transform" id="faq-icon-0"></i>
+                        </button>
+                        <div id="faq-content-0" class="hidden px-6 pb-6">
+                            <p class="text-gray-300">Ya, semua produk DarkFlow Gaming bergaransi resmi dari distributor atau brand langsung. Garansi berkisar 1-3 tahun tergantung produk.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-cyan-500/20 overflow-hidden">
+                        <button onclick="toggleFAQ(1)" class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors">
+                            <h3 class="font-semibold text-white">Berapa lama waktu pengiriman?</h3>
+                            <i class="fas fa-chevron-down text-cyan-400 transform transition-transform" id="faq-icon-1"></i>
+                        </button>
+                        <div id="faq-content-1" class="hidden px-6 pb-6">
+                            <p class="text-gray-300">Untuk Jakarta dan sekitarnya: 1-2 hari kerja. Luar Jakarta: 2-5 hari kerja. Kami menggunakan ekspedisi terpercaya seperti JNE, J&T, dan SiCepat.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-cyan-500/20 overflow-hidden">
+                        <button onclick="toggleFAQ(2)" class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors">
+                            <h3 class="font-semibold text-white">Apakah bisa COD (Cash on Delivery)?</h3>
+                            <i class="fas fa-chevron-down text-cyan-400 transform transition-transform" id="faq-icon-2"></i>
+                        </button>
+                        <div id="faq-content-2" class="hidden px-6 pb-6">
+                            <p class="text-gray-300">Ya, kami melayani COD untuk area Jakarta, Bogor, Depok, Tangerang, dan Bekasi. Minimum pembelian Rp 500.000 untuk COD.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-cyan-500/20 overflow-hidden">
+                        <button onclick="toggleFAQ(3)" class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors">
+                            <h3 class="font-semibold text-white">Bagaimana cara klaim garansi?</h3>
+                            <i class="fas fa-chevron-down text-cyan-400 transform transition-transform" id="faq-icon-3"></i>
+                        </button>
+                        <div id="faq-content-3" class="hidden px-6 pb-6">
+                            <p class="text-gray-300">Hubungi customer service kami dengan menyertakan nomor invoice dan foto produk. Tim kami akan membantu proses klaim garansi ke service center resmi.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-cyan-500/20 overflow-hidden">
+                        <button onclick="toggleFAQ(4)" class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors">
+                            <h3 class="font-semibold text-white">Apakah ada program trade-in?</h3>
+                            <i class="fas fa-chevron-down text-cyan-400 transform transition-transform" id="faq-icon-4"></i>
+                        </button>
+                        <div id="faq-content-4" class="hidden px-6 pb-6">
+                            <p class="text-gray-300">Ya, kami memiliki program trade-in untuk produk tertentu. Hubungi customer service untuk informasi nilai tukar dan syarat & ketentuan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Map Placeholder -->
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-orbitron font-bold text-center mb-8 text-cyan-400">Lokasi Toko</h2>
+                <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-cyan-500/20 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-map-marked-alt text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">DarkFlow Gaming Store</h3>
+                    <p class="text-gray-300 mb-6">
+                        Jl. Gaming Street No. 123, Jakarta Selatan 12345<br>
+                        (Dekat Mall Gaming Center, lantai 2)
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="window.open('https://maps.google.com/?q=DarkFlow+Gaming+Jakarta', '_blank')" class="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-3 rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            Buka di Google Maps
+                        </button>
+                        <button onclick="window.open('https://waze.com/ul?q=DarkFlow+Gaming+Jakarta', '_blank')" class="bg-gradient-to-r from-cyan-500 to-teal-500 px-6 py-3 rounded-lg hover:from-cyan-600 hover:to-teal-600 transition-all">
+                            <i class="fas fa-route mr-2"></i>
+                            Buka di Waze
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-cyan-400">Keranjang Belanja</h2>
+                <button onclick="toggleCart()" class="text-2xl hover:text-cyan-400">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="space-y-4 mb-6 max-h-60 overflow-y-auto">
+                <!-- Cart items will be displayed here -->
+            </div>
+            
+            <div class="border-t border-gray-600 pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xl font-bold">Total:</span>
+                    <span id="cart-total" class="text-xl font-bold text-cyan-400">Rp 0</span>
+                </div>
+                
+                <button onclick="showCheckout()" class="w-full bg-gradient-to-r from-cyan-500 to-purple-500 py-3 rounded-lg font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all">
+                    Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-cyan-400">Checkout</h2>
+                <button onclick="hideCheckout()" class="text-2xl hover:text-cyan-400">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="processOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Nama Lengkap</label>
+                    <input type="text" name="nama" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Email</label>
+                    <input type="email" name="email" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Nomor WhatsApp</label>
+                    <input type="tel" name="whatsapp" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none" placeholder="08123456789">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Alamat Lengkap</label>
+                    <textarea name="alamat" rows="3" required class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 focus:border-cyan-500 focus:outline-none"></textarea>
+                </div>
+                
+                <div class="border-t border-gray-600 pt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-bold">Total Pembayaran:</span>
+                        <span id="checkout-total" class="text-lg font-bold text-cyan-400">Rp 0</span>
+                    </div>
+                    
+                    <button type="submit" id="order-btn" class="w-full bg-gradient-to-r from-cyan-500 to-purple-500 py-3 rounded-lg font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all">
+                        Proses Pesanan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content max-w-md">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6 success-animation">
+                    <i class="fas fa-check text-3xl text-white"></i>
+                </div>
+                
+                <h2 class="text-2xl font-bold text-green-400 mb-4 bounce-in">Pesanan Berhasil!</h2>
+                
+                <div class="bg-gray-800 rounded-lg p-4 mb-6 text-left">
+                    <div class="text-sm text-gray-400 mb-2">Order ID:</div>
+                    <div id="success-order-id" class="font-mono text-cyan-400 text-lg mb-4">#DF123456789</div>
+                    
+                    <div class="text-sm text-gray-400 mb-2">Total Pembayaran:</div>
+                    <div id="success-total" class="text-xl font-bold text-green-400 mb-4">Rp 0</div>
+                    
+                    <div class="text-sm text-gray-400 mb-2">Status:</div>
+                    <div class="inline-block bg-yellow-600 text-yellow-100 px-3 py-1 rounded-full text-sm">
+                        <i class="fas fa-clock mr-1"></i>
+                        Menunggu Konfirmasi
+                    </div>
+                </div>
+                
+                <div class="text-gray-300 mb-6 text-sm leading-relaxed">
+                    <p class="mb-2">✅ Pesanan Anda telah diterima</p>
+                    <p class="mb-2">📱 WhatsApp akan terbuka untuk konfirmasi</p>
+                    <p class="mb-2">📧 Email konfirmasi telah dikirim</p>
+                    <p>🚚 Tim kami akan segera menghubungi Anda</p>
+                </div>
+                
+                <div class="space-y-3">
+                    <button onclick="openWhatsAppConfirmation()" class="w-full bg-gradient-to-r from-green-500 to-green-600 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-green-700 transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Buka WhatsApp
+                    </button>
+                    
+                    <button onclick="closeSuccessModal()" class="w-full bg-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-all">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let cart = [];
+        let currentPage = 'home';
+        let currentSlide = 0;
+        let slideInterval;
+        
+        // Products data
+        const products = [
+            {
+                id: 'keyboard1',
+                name: 'DarkFlow Mechanical Keyboard',
+                price: 909300,
+                originalPrice: 1299000,
+                discount: 30,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Keyboard mekanik premium dengan RGB lighting dan switch tactile',
+                isFlashSale: true
+            },
+            {
+                id: 'mouse1',
+                name: 'DarkFlow Gaming Mouse',
+                price: 719200,
+                originalPrice: 899000,
+                discount: 20,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse gaming presisi tinggi dengan sensor optik 16000 DPI',
+                isFlashSale: true
+            },
+            {
+                id: 'headset1',
+                name: 'DarkFlow Gaming Headset',
+                price: 1279200,
+                originalPrice: 1599000,
+                discount: 20,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1599669454699-248893623440?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Headset gaming dengan surround sound 7.1 dan noise cancelling',
+                isFlashSale: true
+            },
+            {
+                id: 'monitor1',
+                name: 'DarkFlow Gaming Monitor 27"',
+                price: 3299000,
+                category: 'monitor',
+                image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Monitor gaming 27" 144Hz dengan teknologi G-Sync'
+            },
+            {
+                id: 'keyboard2',
+                name: 'DarkFlow RGB Keyboard Pro',
+                price: 1799000,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1541140532154-b024d705b90a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Keyboard gaming RGB dengan switch mekanik premium'
+            },
+            {
+                id: 'mouse2',
+                name: 'DarkFlow Wireless Mouse',
+                price: 1199000,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1563297007-0686b7003af7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse wireless gaming dengan battery life 70 jam'
+            },
+            {
+                id: 'keyboard3',
+                name: 'DarkFlow Compact Keyboard',
+                price: 999000,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Keyboard compact 60% dengan switch red linear'
+            },
+            {
+                id: 'keyboard4',
+                name: 'DarkFlow TKL Keyboard',
+                price: 1499000,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1595044426077-d36d9236d54a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Keyboard tenkeyless dengan hot-swappable switch'
+            },
+            {
+                id: 'keyboard5',
+                name: 'DarkFlow Wireless Keyboard',
+                price: 1699000,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Keyboard wireless dengan koneksi 2.4GHz dan Bluetooth'
+            },
+            {
+                id: 'mouse3',
+                name: 'DarkFlow Ultra Light Mouse',
+                price: 799000,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse ultra ringan 65g dengan sensor PixArt 3370'
+            },
+            {
+                id: 'mouse4',
+                name: 'DarkFlow Ergonomic Mouse',
+                price: 1099000,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse ergonomis dengan 12 tombol programmable'
+            },
+            {
+                id: 'mouse5',
+                name: 'DarkFlow Pro Gaming Mouse',
+                price: 1399000,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1586816001966-79b736744398?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse pro gaming dengan sensor 25600 DPI'
+            },
+            {
+                id: 'headset2',
+                name: 'DarkFlow Wireless Headset',
+                price: 1899000,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Headset wireless dengan active noise cancellation'
+            },
+            {
+                id: 'headset3',
+                name: 'DarkFlow Studio Headset',
+                price: 2299000,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Headset studio quality dengan driver 50mm'
+            },
+            {
+                id: 'headset4',
+                name: 'DarkFlow Compact Headset',
+                price: 1199000,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Headset compact dengan microphone detachable'
+            },
+            {
+                id: 'headset5',
+                name: 'DarkFlow Pro Headset',
+                price: 2599000,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Headset profesional dengan spatial audio'
+            },
+            {
+                id: 'monitor2',
+                name: 'DarkFlow Ultrawide Monitor',
+                price: 4599000,
+                category: 'monitor',
+                image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Monitor ultrawide 34" dengan resolusi 3440x1440'
+            },
+            {
+                id: 'monitor3',
+                name: 'DarkFlow 4K Monitor',
+                price: 5299000,
+                category: 'monitor',
+                image: 'https://images.unsplash.com/photo-1551739440-5dd934d3a94a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Monitor 4K 32" dengan HDR10 dan 144Hz'
+            },
+            {
+                id: 'monitor4',
+                name: 'DarkFlow Curved Monitor',
+                price: 3799000,
+                category: 'monitor',
+                image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Monitor curved 27" dengan refresh rate 165Hz'
+            },
+            {
+                id: 'monitor5',
+                name: 'DarkFlow Portable Monitor',
+                price: 2299000,
+                category: 'monitor',
+                image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Monitor portable 15.6" dengan USB-C'
+            },
+            {
+                id: 'keyboard6',
+                name: 'DarkFlow Custom Keyboard',
+                price: 2299000,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Keyboard custom dengan keycaps artisan'
+            },
+            {
+                id: 'keyboard7',
+                name: 'DarkFlow Split Keyboard',
+                price: 1999000,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Keyboard ergonomis split dengan tenting'
+            },
+            {
+                id: 'mouse6',
+                name: 'DarkFlow Vertical Mouse',
+                price: 899000,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse vertikal untuk mengurangi strain pergelangan'
+            },
+            {
+                id: 'mouse7',
+                name: 'DarkFlow Ambidextrous Mouse',
+                price: 1099000,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse ambidextrous untuk tangan kiri dan kanan'
+            },
+            {
+                id: 'headset6',
+                name: 'DarkFlow Open-Back Headset',
+                price: 2799000,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Headset open-back dengan soundstage luas'
+            },
+            {
+                id: 'headset7',
+                name: 'DarkFlow True Wireless Earbuds',
+                price: 1499000,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Earbuds true wireless dengan low latency gaming mode'
+            },
+            {
+                id: 'monitor6',
+                name: 'DarkFlow Dual Monitor Setup',
+                price: 6999000,
+                category: 'monitor',
+                image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Paket dual monitor 24" dengan mounting arm'
+            },
+            {
+                id: 'keyboard8',
+                name: 'DarkFlow Gaming Keypad',
+                price: 799000,
+                category: 'keyboard',
+                image: 'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Gaming keypad dengan 32 tombol programmable'
+            },
+            {
+                id: 'mouse8',
+                name: 'DarkFlow MMO Mouse',
+                price: 1599000,
+                category: 'mouse',
+                image: 'https://images.unsplash.com/photo-1586816001966-79b736744398?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Mouse MMO dengan 20 tombol side untuk MMORPG'
+            },
+            {
+                id: 'headset8',
+                name: 'DarkFlow Bone Conduction Headset',
+                price: 1799000,
+                category: 'headset',
+                image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Headset bone conduction untuk awareness lingkungan'
+            },
+            {
+                id: 'monitor7',
+                name: 'DarkFlow OLED Gaming Monitor',
+                price: 7999000,
+                category: 'monitor',
+                image: 'https://images.unsplash.com/photo-1551739440-5dd934d3a94a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Monitor OLED 27" dengan contrast ratio infinite'
+            }
+        ];
+
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            currentPage = pageId;
+            
+            // Load products if products page is selected
+            if (pageId === 'products') {
+                loadProducts();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Products functions
+        function loadProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            const filteredProducts = filter === 'all' ? products : products.filter(p => p.category === filter);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="card-hover bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 relative">
+                    ${product.isFlashSale ? `
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold z-10">
+                            <i class="fas fa-fire mr-1"></i>
+                            -${product.discount}%
+                        </div>
+                    ` : ''}
+                    <img src="${product.image}" 
+                         alt="${product.name}" 
+                         class="w-full h-48 object-cover rounded-lg mb-4"
+                         onerror="this.src=''; this.alt='Product image failed to load'; this.style.display='none';">
+                    <h3 class="text-xl font-bold mb-2 text-cyan-400">${product.name}</h3>
+                    <p class="text-gray-400 mb-4">${product.description}</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            ${product.isFlashSale ? `
+                                <span class="text-sm text-gray-400 line-through">Rp ${product.originalPrice.toLocaleString('id-ID')}</span>
+                                <span class="text-2xl font-bold text-red-400">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            ` : `
+                                <span class="text-2xl font-bold text-cyan-400">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            `}
+                        </div>
+                        <button onclick="addToCart('${product.id}', '${product.name}', ${product.price})" 
+                                class="bg-gradient-to-r from-cyan-500 to-purple-500 px-4 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all">
+                            Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-purple-500');
+                btn.classList.add('bg-gray-700');
+            });
+            
+            event.target.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-purple-500');
+            event.target.classList.remove('bg-gray-700');
+            
+            loadProducts(category);
+        }
+
+        // Cart functions
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Show success message
+            showNotification('Produk berhasil ditambahkan ke keranjang!', 'success');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+        }
+
+        function updateCartQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-400 text-center py-8">Keranjang kosong</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item flex items-center justify-between bg-gray-800 rounded-lg p-4">
+                        <div class="flex-1">
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-cyan-400">Rp ${item.price.toLocaleString('id-ID')}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateCartQuantity('${item.id}', -1)" class="bg-gray-600 w-8 h-8 rounded-full hover:bg-gray-500">-</button>
+                            <span class="w-8 text-center">${item.quantity}</span>
+                            <button onclick="updateCartQuantity('${item.id}', 1)" class="bg-gray-600 w-8 h-8 rounded-full hover:bg-gray-500">+</button>
+                            <button onclick="removeFromCart('${item.id}')" class="text-red-400 hover:text-red-300 ml-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('show');
+        }
+
+        // Checkout functions
+        function showCheckout() {
+            if (cart.length === 0) {
+                showNotification('Keranjang kosong! Tambahkan produk terlebih dahulu.', 'error');
+                return;
+            }
+            
+            const checkoutTotal = document.getElementById('checkout-total');
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            checkoutTotal.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            
+            document.getElementById('cart-modal').classList.remove('show');
+            document.getElementById('checkout-modal').classList.add('show');
+        }
+
+        function hideCheckout() {
+            document.getElementById('checkout-modal').classList.remove('show');
+        }
+
+        // Order processing
+        async function processOrder(event) {
+            event.preventDefault();
+            
+            const orderBtn = document.getElementById('order-btn');
+            const originalText = orderBtn.innerHTML;
+            
+            // Show loading state
+            orderBtn.innerHTML = '<span class="loading"></span> Memproses...';
+            orderBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(event.target);
+                const orderData = {
+                    nama: formData.get('nama'),
+                    email: formData.get('email'),
+                    whatsapp: formData.get('whatsapp'),
+                    alamat: formData.get('alamat'),
+                    items: cart,
+                    total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    tanggal: new Date().toISOString()
+                };
+
+                // Generate order ID for local reference
+                const orderId = 'DF' + Date.now();
+                orderData.orderId = orderId;
+
+                // Try to send to Google Apps Script (if configured)
+                let apiSuccess = false;
+                const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+                
+                try {
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Important for Google Apps Script
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(orderData)
+                    });
+                    apiSuccess = true;
+                } catch (apiError) {
+                    console.log('Google Apps Script not configured or unavailable, proceeding with WhatsApp only');
+                }
+
+                // Always send WhatsApp messages (main functionality)
+                await sendWhatsAppMessages(orderData);
+                
+                // Clear cart
+                cart = [];
+                updateCartDisplay();
+                
+                // Hide checkout modal
+                hideCheckout();
+                
+                // Show success popup
+                showSuccessPopup(orderData);
+                
+                // Reset form
+                event.target.reset();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Terjadi kesalahan saat memproses pesanan. Silakan coba lagi.', 'error');
+            } finally {
+                // Reset button
+                orderBtn.innerHTML = originalText;
+                orderBtn.disabled = false;
+            }
+        }
+
+        // WhatsApp integration
+        async function sendWhatsAppMessages(orderData) {
+            const itemsList = orderData.items.map(item => 
+                `• ${item.name} (${item.quantity}x) - Rp ${(item.price * item.quantity).toLocaleString('id-ID')}`
+            ).join('\n');
+            
+            // Store messages for later use
+            window.currentOrderData = orderData;
+            
+            // Message for customer
+            const customerMessage = `Halo ${orderData.nama}! 
+
+Terima kasih telah berbelanja di DarkFlow Gaming! 🎮
+
+Order ID: ${orderData.orderId}
+
+Detail Pesanan:
+${itemsList}
+
+Total: Rp ${orderData.total.toLocaleString('id-ID')}
+
+Alamat Pengiriman:
+${orderData.alamat}
+
+Tim kami akan segera memproses pesanan Anda dan menghubungi Anda untuk konfirmasi pembayaran.
+
+Terima kasih! 🚀`;
+
+            // Message for admin
+            const adminMessage = `🔔 PESANAN BARU - DarkFlow Gaming
+
+Order ID: ${orderData.orderId}
+Pelanggan: ${orderData.nama}
+Email: ${orderData.email}
+WhatsApp: ${orderData.whatsapp}
+
+Detail Pesanan:
+${itemsList}
+
+Total: Rp ${orderData.total.toLocaleString('id-ID')}
+
+Alamat:
+${orderData.alamat}
+
+Tanggal: ${new Date(orderData.tanggal).toLocaleString('id-ID')}`;
+
+            // Store URLs for later use
+            window.customerWhatsAppUrl = `https://wa.me/${orderData.whatsapp}?text=${encodeURIComponent(customerMessage)}`;
+            window.adminWhatsAppUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(adminMessage)}`;
+        }
+
+        // Success popup functions
+        function showSuccessPopup(orderData) {
+            const modal = document.getElementById('success-modal');
+            const orderIdElement = document.getElementById('success-order-id');
+            const totalElement = document.getElementById('success-total');
+            
+            orderIdElement.textContent = orderData.orderId;
+            totalElement.textContent = `Rp ${orderData.total.toLocaleString('id-ID')}`;
+            
+            modal.classList.add('show');
+            
+            // Auto-open WhatsApp after 2 seconds
+            setTimeout(() => {
+                openWhatsAppConfirmation();
+            }, 2000);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('show');
+        }
+
+        function openWhatsAppConfirmation() {
+            if (window.customerWhatsAppUrl) {
+                window.open(window.customerWhatsAppUrl, '_blank');
+                
+                // Send to admin after 1 second
+                setTimeout(() => {
+                    if (window.adminWhatsAppUrl) {
+                        window.open(window.adminWhatsAppUrl, '_blank');
+                    }
+                }, 1000);
+            }
+        }
+
+        // Contact form
+        function sendMessage(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const kategori = formData.get('kategori') ? `\nKategori: ${formData.get('kategori')}` : '';
+            const whatsapp = formData.get('whatsapp') ? `\nWhatsApp: ${formData.get('whatsapp')}` : '';
+            const subjek = formData.get('subjek') ? `\nSubjek: ${formData.get('subjek')}` : '';
+            
+            const message = `Halo DarkFlow Gaming!
+
+Nama: ${formData.get('nama')}
+Email: ${formData.get('email')}${whatsapp}${kategori}${subjek}
+
+Pesan:
+${formData.get('pesan')}`;
+
+            const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            showNotification('Pesan akan dikirim melalui WhatsApp!', 'success');
+            event.target.reset();
+        }
+
+        // FAQ toggle function
+        function toggleFAQ(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-6 z-50 p-4 rounded-lg shadow-lg max-w-sm transform transition-all duration-300 translate-x-full`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-green-600');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-600');
+            } else {
+                notification.classList.add('bg-blue-600');
+            }
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Slider functions
+        function nextSlide() {
+            const totalSlides = 5;
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function previousSlide() {
+            const totalSlides = 5;
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            const sliderTrack = document.getElementById('slider-track');
+            const dots = document.querySelectorAll('.slider-dot');
+            const progressBar = document.getElementById('slider-progress');
+            const currentSlideElement = document.getElementById('current-slide');
+            
+            if (sliderTrack) {
+                sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            }
+            
+            // Update progress bar
+            if (progressBar) {
+                const progressWidth = ((currentSlide + 1) / 5) * 100;
+                progressBar.style.width = `${progressWidth}%`;
+            }
+            
+            // Update slide counter
+            if (currentSlideElement) {
+                currentSlideElement.textContent = currentSlide + 1;
+            }
+            
+            // Update dots with enhanced styling
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.remove('bg-white/40', 'w-3', 'h-3');
+                    dot.classList.add('bg-gradient-to-r', 'from-cyan-400', 'to-purple-400', 'w-8', 'h-3', 'shadow-lg', 'shadow-cyan-500/50');
+                } else {
+                    dot.classList.remove('bg-gradient-to-r', 'from-cyan-400', 'to-purple-400', 'w-8', 'h-3', 'shadow-lg', 'shadow-cyan-500/50');
+                    dot.classList.add('bg-white/40', 'w-3', 'h-3');
+                }
+            });
+        }
+
+        function startSlideshow() {
+            slideInterval = setInterval(() => {
+                nextSlide();
+            }, 4000); // Change slide every 4 seconds
+        }
+
+        function stopSlideshow() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+            }
+        }
+
+        // Newsletter subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            
+            const email = event.target.email.value;
+            const message = `Halo DarkFlow Gaming!
+
+Saya ingin berlangganan newsletter untuk mendapatkan:
+- Info produk gaming terbaru
+- Promo dan diskon eksklusif  
+- Tips dan trik gaming
+- Update tournament esports
+
+Email: ${email}
+
+Terima kasih!`;
+
+            const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            showNotification('Newsletter subscription akan diproses melalui WhatsApp!', 'success');
+            event.target.reset();
+        }
+
+        // Search products
+        function searchProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm)
+            );
+            
+            displayProducts(filteredProducts);
+        }
+
+        // Sort products
+        function sortProducts() {
+            const sortBy = document.getElementById('sort-select').value;
+            let sortedProducts = [...products];
+            
+            switch(sortBy) {
+                case 'name':
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'price-low':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'popular':
+                    // Simulate popularity based on product ID
+                    sortedProducts.sort((a, b) => a.id.localeCompare(b.id));
+                    break;
+            }
+            
+            displayProducts(sortedProducts);
+        }
+
+        // Display products helper function
+        function displayProducts(productsToShow) {
+            const grid = document.getElementById('products-grid');
+            
+            grid.innerHTML = productsToShow.map(product => `
+                <div class="card-hover bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-cyan-500/20 relative">
+                    ${product.isFlashSale ? `
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold z-10">
+                            <i class="fas fa-fire mr-1"></i>
+                            -${product.discount}%
+                        </div>
+                    ` : ''}
+                    <img src="${product.image}" 
+                         alt="${product.name}" 
+                         class="w-full h-48 object-cover rounded-lg mb-4"
+                         onerror="this.src=''; this.alt='Product image failed to load'; this.style.display='none';">
+                    <h3 class="text-xl font-bold mb-2 text-cyan-400">${product.name}</h3>
+                    <p class="text-gray-400 mb-4">${product.description}</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex flex-col">
+                            ${product.isFlashSale ? `
+                                <span class="text-sm text-gray-400 line-through">Rp ${product.originalPrice.toLocaleString('id-ID')}</span>
+                                <span class="text-2xl font-bold text-red-400">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            ` : `
+                                <span class="text-2xl font-bold text-cyan-400">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            `}
+                        </div>
+                        <button onclick="addToCart('${product.id}', '${product.name}', ${product.price})" 
+                                class="bg-gradient-to-r from-cyan-500 to-purple-500 px-4 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all">
+                            Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle grid view
+        let isCompactView = false;
+        function toggleGridView() {
+            const grid = document.getElementById('products-grid');
+            const toggleBtn = document.getElementById('grid-toggle');
+            
+            if (isCompactView) {
+                grid.className = 'product-grid';
+                toggleBtn.innerHTML = '<i class="fas fa-th-large"></i>';
+                isCompactView = false;
+            } else {
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4';
+                toggleBtn.innerHTML = '<i class="fas fa-th"></i>';
+                isCompactView = true;
+            }
+        }
+
+        // Bundle cart functions
+        function addBundleToCart(bundleType) {
+            if (bundleType === 'starter') {
+                addToCart('bundle-starter', 'Gaming Starter Pack Bundle', 1999000);
+                showNotification('Bundle Gaming Starter Pack berhasil ditambahkan!', 'success');
+            } else if (bundleType === 'pro') {
+                addToCart('bundle-pro', 'Pro Gamer Complete Bundle', 6999000);
+                showNotification('Bundle Pro Gamer Complete berhasil ditambahkan!', 'success');
+            }
+        }
+
+        // Product comparison variables
+        let compareProducts = [];
+        
+        function selectCompareProduct(slot) {
+            showNotification('Fitur perbandingan produk akan segera hadir!', 'info');
+        }
+
+        function showComparison() {
+            showNotification('Fitur perbandingan produk sedang dalam pengembangan!', 'info');
+        }
+
+        // Recommendation functions
+        function showRecommendation(type) {
+            let recommendedProducts = [];
+            let title = '';
+            
+            switch(type) {
+                case 'bestseller':
+                    // Show keyboards as best sellers
+                    recommendedProducts = products.filter(p => p.category === 'keyboard');
+                    title = '🏆 Best Seller Products';
+                    break;
+                case 'trending':
+                    // Show mice as trending
+                    recommendedProducts = products.filter(p => p.category === 'mouse');
+                    title = '🔥 Trending Products';
+                    break;
+                case 'prochoice':
+                    // Show headsets as pro choice
+                    recommendedProducts = products.filter(p => p.category === 'headset');
+                    title = '🏅 Pro Choice Products';
+                    break;
+                case 'premium':
+                    // Show monitors as premium
+                    recommendedProducts = products.filter(p => p.category === 'monitor');
+                    title = '💎 Premium Products';
+                    break;
+            }
+            
+            // Update filter buttons to show active state
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-purple-500');
+                btn.classList.add('bg-gray-700');
+            });
+            
+            // Display the recommended products
+            displayProducts(recommendedProducts);
+            
+            // Show notification with the category
+            showNotification(`Menampilkan ${title}`, 'success');
+            
+            // Scroll to products grid
+            document.getElementById('products-grid').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Countdown timer for flash sale
+        function startCountdown() {
+            const countdownElement = document.getElementById('countdown-timer');
+            if (!countdownElement) return;
+            
+            // Set countdown to 24 hours from now
+            let timeLeft = 24 * 60 * 60; // 24 hours in seconds
+            
+            const timer = setInterval(() => {
+                const hours = Math.floor(timeLeft / 3600);
+                const minutes = Math.floor((timeLeft % 3600) / 60);
+                const seconds = timeLeft % 60;
+                
+                countdownElement.textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                timeLeft--;
+                
+                if (timeLeft < 0) {
+                    clearInterval(timer);
+                    countdownElement.textContent = '00:00:00';
+                }
+            }, 1000);
+        }
+
+        // Aurora particles generation
+        function createAuroraParticles() {
+            const particlesContainer = document.getElementById('aurora-particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random starting position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                
+                // Random size variation
+                const size = 1 + Math.random() * 3;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Article reading function
+        function readArticle(articleId) {
+            const articles = {
+                'keyboard-tips': {
+                    title: '5 Tips Memilih Keyboard Gaming',
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-xl p-6 border border-cyan-500/20">
+                                <h3 class="text-xl font-bold text-cyan-400 mb-4">🎮 Panduan Lengkap Memilih Keyboard Gaming</h3>
+                                <p class="text-gray-300 leading-relaxed mb-4">
+                                    Keyboard gaming adalah salah satu komponen terpenting dalam setup gaming Anda. 
+                                    Pilihan yang tepat dapat meningkatkan performa dan kenyamanan bermain secara signifikan.
+                                </p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-cog text-cyan-400 mr-2"></i>
+                                        1. Jenis Switch
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• <strong class="text-cyan-400">Linear:</strong> Smooth, tanpa tactile bump (Red, Black)</li>
+                                        <li>• <strong class="text-purple-400">Tactile:</strong> Ada feedback saat ditekan (Brown, Clear)</li>
+                                        <li>• <strong class="text-green-400">Clicky:</strong> Suara klik yang jelas (Blue, Green)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-keyboard text-cyan-400 mr-2"></i>
+                                        2. Layout Keyboard
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• <strong class="text-cyan-400">Full Size:</strong> Lengkap dengan numpad</li>
+                                        <li>• <strong class="text-purple-400">TKL:</strong> Tanpa numpad, lebih compact</li>
+                                        <li>• <strong class="text-green-400">60%:</strong> Ultra compact untuk space terbatas</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-palette text-cyan-400 mr-2"></i>
+                                        3. RGB Lighting
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• Per-key RGB untuk customization maksimal</li>
+                                        <li>• Software untuk programming lighting effects</li>
+                                        <li>• Sync dengan ecosystem gaming lainnya</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-tools text-cyan-400 mr-2"></i>
+                                        4. Build Quality
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• Aluminum frame untuk durability</li>
+                                        <li>• Hot-swappable switch (opsional)</li>
+                                        <li>• Keycaps PBT untuk tahan lama</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-r from-green-500/10 to-teal-500/10 rounded-xl p-6 border border-green-500/20">
+                                <h4 class="text-lg font-bold text-green-400 mb-3">
+                                    <i class="fas fa-star text-yellow-400 mr-2"></i>
+                                    5. Rekomendasi DarkFlow Gaming
+                                </h4>
+                                <div class="grid md:grid-cols-3 gap-4 mt-4">
+                                    <div class="bg-gray-800/30 rounded-lg p-4 text-center">
+                                        <div class="text-cyan-400 font-bold">Pemula</div>
+                                        <div class="text-sm text-gray-300 mt-1">DarkFlow Mechanical Keyboard</div>
+                                        <div class="text-cyan-400 font-bold mt-2">Rp 1.299.000</div>
+                                    </div>
+                                    <div class="bg-gray-800/30 rounded-lg p-4 text-center">
+                                        <div class="text-purple-400 font-bold">Enthusiast</div>
+                                        <div class="text-sm text-gray-300 mt-1">DarkFlow RGB Keyboard Pro</div>
+                                        <div class="text-purple-400 font-bold mt-2">Rp 1.799.000</div>
+                                    </div>
+                                    <div class="bg-gray-800/30 rounded-lg p-4 text-center">
+                                        <div class="text-yellow-400 font-bold">Pro Gamer</div>
+                                        <div class="text-sm text-gray-300 mt-1">DarkFlow Custom Keyboard</div>
+                                        <div class="text-yellow-400 font-bold mt-2">Rp 2.299.000</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                'tournament-2024': {
+                    title: 'Tournament Gaming Terbesar 2024',
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl p-6 border border-purple-500/20">
+                                <h3 class="text-xl font-bold text-purple-400 mb-4">🏆 Tournament Gaming Terbesar 2024</h3>
+                                <p class="text-gray-300 leading-relaxed mb-4">
+                                    Tahun 2024 menjadi tahun yang luar biasa untuk dunia esports dengan berbagai tournament 
+                                    besar yang menawarkan total prize pool mencapai ratusan miliar rupiah!
+                                </p>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <h4 class="text-lg font-bold text-white">The International 2024 (Dota 2)</h4>
+                                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">LIVE</span>
+                                    </div>
+                                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-400">Prize Pool:</span>
+                                            <div class="text-cyan-400 font-bold">$15,000,000</div>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-400">Tanggal:</span>
+                                            <div class="text-white">Oktober 2024</div>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-400">Lokasi:</span>
+                                            <div class="text-white">Seattle, USA</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <h4 class="text-lg font-bold text-white">League of Legends World Championship</h4>
+                                        <span class="bg-yellow-500 text-black px-3 py-1 rounded-full text-sm">UPCOMING</span>
+                                    </div>
+                                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-400">Prize Pool:</span>
+                                            <div class="text-purple-400 font-bold">$2,225,000</div>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-400">Tanggal:</span>
+                                            <div class="text-white">November 2024</div>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-400">Lokasi:</span>
+                                            <div class="text-white">London, UK</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <h4 class="text-lg font-bold text-white">VALORANT Champions 2024</h4>
+                                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">COMPLETED</span>
+                                    </div>
+                                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-400">Prize Pool:</span>
+                                            <div class="text-green-400 font-bold">$1,000,000</div>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-400">Tanggal:</span>
+                                            <div class="text-white">Agustus 2024</div>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-400">Lokasi:</span>
+                                            <div class="text-white">Seoul, Korea</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-r from-orange-500/10 to-red-500/10 rounded-xl p-6 border border-orange-500/20">
+                                <h4 class="text-lg font-bold text-orange-400 mb-3">
+                                    <i class="fas fa-flag text-red-400 mr-2"></i>
+                                    Tournament Indonesia 2024
+                                </h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-white">Indonesia Gaming Championship</span>
+                                        <span class="text-orange-400 font-bold">Rp 2.5 Miliar</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-white">Mobile Legends Pro League ID</span>
+                                        <span class="text-orange-400 font-bold">Rp 3.2 Miliar</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-white">PUBG Mobile National Championship</span>
+                                        <span class="text-orange-400 font-bold">Rp 1.8 Miliar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                'gaming-room-setup': {
+                    title: 'Setup Gaming Room Optimal',
+                    content: `
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-green-500/10 to-teal-500/10 rounded-xl p-6 border border-green-500/20">
+                                <h3 class="text-xl font-bold text-green-400 mb-4">🏠 Setup Gaming Room Optimal</h3>
+                                <p class="text-gray-300 leading-relaxed mb-4">
+                                    Menciptakan gaming room yang optimal bukan hanya soal peralatan mahal, 
+                                    tapi juga tentang ergonomi, pencahayaan, dan kenyamanan untuk sesi gaming yang panjang.
+                                </p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-chair text-green-400 mr-2"></i>
+                                        Ergonomi & Furniture
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• Gaming chair dengan lumbar support yang baik</li>
+                                        <li>• Meja dengan tinggi yang adjustable (70-80cm)</li>
+                                        <li>• Monitor arm untuk posisi layar optimal</li>
+                                        <li>• Footrest untuk kenyamanan kaki</li>
+                                        <li>• Wrist rest untuk keyboard dan mouse</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-lightbulb text-green-400 mr-2"></i>
+                                        Pencahayaan
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• Bias lighting di belakang monitor</li>
+                                        <li>• RGB strip untuk ambient lighting</li>
+                                        <li>• Desk lamp dengan brightness control</li>
+                                        <li>• Hindari glare dari jendela</li>
+                                        <li>• Warm light untuk sesi malam</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-volume-up text-green-400 mr-2"></i>
+                                        Audio Setup
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• Acoustic foam untuk mengurangi echo</li>
+                                        <li>• Gaming headset dengan noise cancellation</li>
+                                        <li>• Studio speakers untuk musik</li>
+                                        <li>• Audio interface untuk streaming</li>
+                                        <li>• Boom arm untuk microphone</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-600/30">
+                                    <h4 class="text-lg font-bold text-white mb-3">
+                                        <i class="fas fa-thermometer-half text-green-400 mr-2"></i>
+                                        Climate Control
+                                    </h4>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• AC atau fan untuk sirkulasi udara</li>
+                                        <li>• Suhu optimal 20-22°C</li>
+                                        <li>• Humidity control 40-60%</li>
+                                        <li>• Air purifier untuk udara bersih</li>
+                                        <li>• Ventilasi yang baik</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-r from-blue-500/10 to-indigo-500/10 rounded-xl p-6 border border-blue-500/20">
+                                <h4 class="text-lg font-bold text-blue-400 mb-3">
+                                    <i class="fas fa-desktop text-cyan-400 mr-2"></i>
+                                    Setup Monitor Optimal
+                                </h4>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <h5 class="font-bold text-white mb-2">Single Monitor</h5>
+                                        <ul class="text-gray-300 space-y-1 text-sm">
+                                            <li>• 24-27 inci untuk gaming kompetitif</li>
+                                            <li>• 32+ inci untuk immersive gaming</li>
+                                            <li>• Jarak 50-70cm dari mata</li>
+                                            <li>• Top monitor sejajar dengan mata</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-white mb-2">Dual Monitor</h5>
+                                        <ul class="text-gray-300 space-y-1 text-sm">
+                                            <li>• Monitor utama di tengah</li>
+                                            <li>• Monitor kedua untuk streaming/chat</li>
+                                            <li>• Matching refresh rate</li>
+                                            <li>• Bezel minimal untuk seamless view</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-xl p-6 border border-purple-500/20">
+                                <h4 class="text-lg font-bold text-purple-400 mb-3">
+                                    <i class="fas fa-plug text-pink-400 mr-2"></i>
+                                    Cable Management & Power
+                                </h4>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• Cable tray di bawah meja</li>
+                                        <li>• Velcro ties untuk bundling</li>
+                                        <li>• Cable spine untuk routing</li>
+                                        <li>• Grommet holes di meja</li>
+                                    </ul>
+                                    <ul class="text-gray-300 space-y-2 text-sm">
+                                        <li>• UPS untuk power backup</li>
+                                        <li>• Surge protector berkualitas</li>
+                                        <li>• Dedicated circuit untuk PC</li>
+                                        <li>• Cable dengan panjang tepat</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            const article = articles[articleId];
+            if (!article) {
+                showNotification('Artikel tidak ditemukan!', 'error');
+                return;
+            }
+            
+            // Create modal for article
+            const modal = document.createElement('div');
+            modal.className = 'modal show';
+            modal.id = 'article-modal';
+            modal.innerHTML = `
+                <div class="modal-content max-w-4xl max-h-[90vh] overflow-y-auto relative">
+                    <div class="flex justify-between items-center mb-6 sticky top-0 bg-gradient-to-r from-gray-900 to-gray-800 p-4 -m-4 rounded-t-2xl border-b border-gray-600 z-40">
+                        <h2 class="text-2xl font-bold text-cyan-400">${article.title}</h2>
+                        <button onclick="closeArticle()" class="text-2xl hover:text-cyan-400 transition-colors">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="article-content">
+                        ${article.content}
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-600">
+                        <div class="flex space-x-4">
+                            <button onclick="shareArticle('${articleId}')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors">
+                                <i class="fab fa-facebook mr-2"></i>Share
+                            </button>
+                            <button onclick="shareArticle('${articleId}')" class="bg-cyan-600 hover:bg-cyan-700 px-4 py-2 rounded-lg transition-colors">
+                                <i class="fab fa-twitter mr-2"></i>Tweet
+                            </button>
+                        </div>
+                        <button onclick="closeArticle(); showPage('products');" class="bg-gradient-to-r from-cyan-500 to-purple-500 px-6 py-2 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-all">
+                            <i class="fas fa-shopping-cart mr-2"></i>Lihat Produk
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add click outside to close modal
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeArticle();
+                }
+            });
+            
+            // Add escape key to close modal
+            const handleEscape = function(e) {
+                if (e.key === 'Escape') {
+                    closeArticle();
+                    document.removeEventListener('keydown', handleEscape);
+                }
+            };
+            document.addEventListener('keydown', handleEscape);
+            
+            // Add smooth scroll animation
+            modal.querySelector('.modal-content').style.animation = 'slideInUp 0.5s ease-out';
+        }
+        
+        function closeArticle() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (modal && modal.classList.contains('show')) {
+                    modal.style.animation = 'fadeOut 0.3s ease-in';
+                    setTimeout(() => {
+                        if (modal.parentNode) {
+                            document.body.removeChild(modal);
+                        }
+                    }, 300);
+                }
+            });
+        }
+        
+        function shareArticle(articleId) {
+            const message = `Baca artikel menarik tentang gaming di DarkFlow Gaming! 🎮\n\nKunjungi website kami untuk tips dan info gaming terbaru.\n\n#DarkFlowGaming #GamingTips`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        // Enhanced navigation to category with smooth animation
+        function navigateToCategory(category) {
+            const button = event.target.closest('button');
+            
+            // Add click animation
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 150);
+            
+            // Navigate to products page
+            showPage('products');
+            
+            // Filter products by category
+            setTimeout(() => {
+                filterProductsByCategory(category);
+                
+                // Scroll to products grid
+                document.getElementById('products-grid').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Show success message
+                const categoryNames = {
+                    'mouse': 'Mouse Gaming',
+                    'keyboard': 'Keyboard Gaming', 
+                    'headset': 'Headset Gaming',
+                    'monitor': 'Monitor Gaming'
+                };
+                
+                showNotification(`Menampilkan produk ${categoryNames[category]}`, 'success');
+            }, 100);
+        }
+        
+        function filterProductsByCategory(category) {
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-purple-500');
+                btn.classList.add('bg-gray-700');
+            });
+            
+            // Find and activate the correct filter button
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category.toLowerCase()) || 
+                    (category === 'keyboard' && btn.textContent.includes('Keyboard')) ||
+                    (category === 'mouse' && btn.textContent.includes('Mouse')) ||
+                    (category === 'headset' && btn.textContent.includes('Headset')) ||
+                    (category === 'monitor' && btn.textContent.includes('Monitor'))) {
+                    btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-purple-500');
+                    btn.classList.remove('bg-gray-700');
+                }
+            });
+            
+            // Load filtered products
+            loadProducts(category);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+            
+            // Initialize slider
+            updateSlider();
+            startSlideshow();
+            
+            // Start countdown timer
+            startCountdown();
+            
+            // Create aurora particles
+            createAuroraParticles();
+            
+            // Pause slideshow on hover
+            const sliderContainer = document.querySelector('.slider-container');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', stopSlideshow);
+                sliderContainer.addEventListener('mouseleave', startSlideshow);
+            }
+            
+            // Add scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(50px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a529420c5c8fd28',t:'MTc2NDI1NjUwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
